@@ -80,7 +80,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
                   <span
                     key={c.name}
                     title={c.name}
-                    className="h-3 w-3 rounded-full border border-ink/25"
+                    className="h-3.5 w-3.5 rounded-full border border-ink/40 shadow-[inset_0_1px_1px_rgba(23,23,23,0.15)]"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}

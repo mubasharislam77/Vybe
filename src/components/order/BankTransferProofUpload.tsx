@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { getBankProofUploadParams } from '@/lib/actions/media.actions';
 import { submitBankTransferProof } from '@/lib/actions/order.actions';
 import { Button } from '@/components/ui/Button';
+import { withLoader } from '@/components/loading/loader-store';
 
 export function BankTransferProofUpload({
   orderNumber,
@@ -44,12 +45,12 @@ export function BankTransferProofUpload({
       const uploadJson = await uploadRes.json();
       if (!uploadRes.ok) throw new Error(uploadJson?.error?.message ?? 'Upload failed');
 
-      const result = await submitBankTransferProof({
+      const result = await withLoader(submitBankTransferProof({
         orderNumber,
         trackingToken,
         proofUrl: uploadJson.secure_url,
         proofPublicId: uploadJson.public_id,
-      });
+      }));
       if (!result.success) throw new Error(result.errorMessage ?? 'Could not save proof');
 
       setStatus('done');

@@ -6,6 +6,7 @@ import { saveCoupon } from '@/lib/actions/admin/coupons.actions';
 import { TextField, SelectField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
+import { withLoader } from '@/components/loading/loader-store';
 
 export interface CouponFormValues {
   code: string;
@@ -48,7 +49,7 @@ export function CouponForm({ couponId, initial, onSaved }: { couponId: string | 
     setSubmitting(true);
     setError(null);
     const rawValue = num(value) ?? 0;
-    const result = await saveCoupon(couponId, {
+    const result = await withLoader(saveCoupon(couponId, {
       code: code.trim().toUpperCase(),
       type,
       value: type === 'fixed' ? Math.round(rawValue * 100) : rawValue,
@@ -58,7 +59,7 @@ export function CouponForm({ couponId, initial, onSaved }: { couponId: string | 
       startsAt: startsAt || undefined,
       expiresAt: expiresAt || undefined,
       active,
-    });
+    }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not save.');

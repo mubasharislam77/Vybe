@@ -7,6 +7,7 @@ import { slugify } from '@/lib/utils/slug';
 import { TextField, TextAreaField, SelectField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
+import { withLoader } from '@/components/loading/loader-store';
 
 export interface CategoryFormValues {
   name: string;
@@ -43,14 +44,14 @@ export function CategoryForm({
     e.preventDefault();
     setSubmitting(true);
     setError(null);
-    const result = await saveCategory(categoryId, {
+    const result = await withLoader(saveCategory(categoryId, {
       name,
       slug,
       parentId: parentId || null,
       order: Number(order) || 0,
       description: description.trim() || undefined,
       imageUrl: imageUrl.trim() || undefined,
-    });
+    }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not save.');

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Anton, Inter } from 'next/font/google';
+import { Suspense } from 'react';
 import { Providers } from '@/components/Providers';
+import { NavigationLoader } from '@/components/loading/NavigationLoader';
 import './globals.css';
 
 const display = Anton({
@@ -52,6 +54,10 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-body antialiased">
         <Providers>{children}</Providers>
+        {/* useSearchParams needs a Suspense boundary to keep pages statically renderable */}
+        <Suspense fallback={null}>
+          <NavigationLoader />
+        </Suspense>
       </body>
     </html>
   );

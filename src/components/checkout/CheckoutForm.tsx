@@ -11,6 +11,7 @@ import { PAKISTANI_PROVINCES } from '@/lib/constants/provinces';
 import { TextField, SelectField, TextAreaField } from '@/components/ui/FormField';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { formatPKR } from '@/lib/utils/money';
+import { withLoader } from '@/components/loading/loader-store';
 
 const SECTIONS = [
   { n: 1, label: 'Contact' },
@@ -65,7 +66,7 @@ export function CheckoutForm() {
     setErrorMessage(null);
 
     const formData = new FormData(e.currentTarget);
-    const result = await submitCheckout({
+    const result = await withLoader(submitCheckout({
       idempotencyKey: idempotencyKey.current,
       items,
       shipping: {
@@ -82,7 +83,7 @@ export function CheckoutForm() {
       notes: formData.get('notes') || undefined,
       paymentMethod,
       couponCode: couponCode || undefined,
-    });
+    }));
 
     if (result.success && result.orderNumber && result.trackingToken) {
       clear();

@@ -5,6 +5,7 @@ import { changeMyPassword } from '@/lib/actions/admin/auth.actions';
 import { TextField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
+import { withLoader } from '@/components/loading/loader-store';
 
 export function ChangePasswordForm() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -19,7 +20,7 @@ export function ChangePasswordForm() {
     setSubmitting(true);
     setError(null);
     setSuccess(null);
-    const result = await changeMyPassword({ currentPassword, newPassword, confirmPassword });
+    const result = await withLoader(changeMyPassword({ currentPassword, newPassword, confirmPassword }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not change password.');

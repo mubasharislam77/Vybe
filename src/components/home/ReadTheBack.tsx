@@ -9,6 +9,7 @@ import { RevealOnScroll } from '@/components/ui/ScrollReveal';
 import { formatPKR } from '@/lib/utils/money';
 import type { ShowcaseProduct } from '@/lib/services/catalog.service';
 import { urduFont } from './urdu-font';
+import { ColorSwatch } from '@/components/ui/ColorSwatch';
 
 /**
  * "Read the back": every design is built around a line of text, so the
@@ -192,19 +193,17 @@ export function ReadTheBack({ products }: { products: ShowcaseProduct[] }) {
                       </p>
                       <div className="flex gap-2">
                         {product.colorways.map((c, i) => (
-                          <button
+                          <ColorSwatch
                             key={c.name}
-                            type="button"
+                            hex={c.hex}
+                            name={c.name}
+                            size="sm"
+                            selected={i === colorIdx}
+                            aria-label={`Show ${c.name}`}
                             onClick={() => {
                               setColorIdx(i);
                               setImageIdx(0);
                             }}
-                            aria-label={`Show ${c.name}`}
-                            aria-pressed={i === colorIdx}
-                            className={`h-9 w-9 rounded-full border-2 transition-transform ${
-                              i === colorIdx ? 'scale-110 border-ink' : 'border-ink/20 hover:border-ink/50'
-                            }`}
-                            style={{ backgroundColor: c.hex }}
                           />
                         ))}
                       </div>

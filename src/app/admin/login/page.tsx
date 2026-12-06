@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth';
 import { LoginForm } from '@/components/admin/LoginForm';
+import { VybeMark } from '@/components/ui/VybeMark';
 
 export const metadata: Metadata = { title: 'Staff sign in' };
 
@@ -38,7 +39,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
         </div>
 
         <header className="relative z-10 flex items-center gap-3">
-          <Image src="/vybe-logo.png" alt="VybeTheBrand" width={44} height={44} priority className="h-11 w-11" />
+          <VybeMark title="VybeTheBrand" className="h-10 w-auto text-ivory" />
           <div className="leading-tight">
             <p className="font-display text-lg uppercase tracking-widest2">VybeTheBrand</p>
             <p className="text-[11px] uppercase tracking-widest2 text-lime">Staff portal</p>

@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import type { AdminActionResult } from '@/lib/actions/admin/_shared';
 import { smallButtonBaseClass } from './styles';
+import { withLoader } from '@/components/loading/loader-store';
 
 /**
  * Runs a pre-bound server action (e.g. `updateOrderStatus.bind(null, id, 'confirmed')`)
@@ -44,7 +45,7 @@ export function ActionButton({
     if (confirm && !window.confirm(confirm)) return;
     setMessage(null);
     startTransition(async () => {
-      const result = await action();
+      const result = await withLoader(action());
       if (!result.success) {
         setMessage({ kind: 'error', text: result.errorMessage ?? 'Something went wrong.' });
         return;

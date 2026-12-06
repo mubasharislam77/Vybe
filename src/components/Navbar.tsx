@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import { VybeMark } from '@/components/ui/VybeMark';
 import Link from 'next/link';
 import { useCart } from '@/lib/cart/cart-context';
 import type { CategoryNavNode } from '@/lib/services/catalog.service';
@@ -32,7 +32,7 @@ export default function Navbar({ categories }: { categories: CategoryNavNode[] }
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="VybeTheBrand home">
-          <Image src="/vybe-logo.png" alt="" width={32} height={32} priority className="h-8 w-8" />
+          <VybeMark className="h-7 w-auto text-ink" />
           <span className="font-display text-lg tracking-tight text-ink">VYBE</span>
         </Link>
 

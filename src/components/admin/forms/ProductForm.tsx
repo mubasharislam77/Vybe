@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { ImageUploader, type ImageDraft } from './ImageUploader';
 import { FormMessage } from '../FormMessage';
 import { inputClass, labelClass, smallButtonClass, panelPadClass } from '../styles';
+import { withLoader } from '@/components/loading/loader-store';
 
 interface VariantDraft {
   key: string;
@@ -165,7 +166,7 @@ export function ProductForm({
     setSubmitting(true);
     setError(null);
     setSuccess(null);
-    const result = await saveProduct(productId, buildPayload());
+    const result = await withLoader(saveProduct(productId, buildPayload()));
     setSubmitting(false);
     if (!result.success || !result.data) {
       setError(result.errorMessage ?? 'Could not save product.');
@@ -183,7 +184,7 @@ export function ProductForm({
   async function handleDelete() {
     if (!productId) return;
     if (!window.confirm('Delete this product permanently? Unpublishing is safer if it has ever sold.')) return;
-    const result = await deleteProduct(productId);
+    const result = await withLoader(deleteProduct(productId));
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not delete.');
       return;

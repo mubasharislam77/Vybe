@@ -7,6 +7,7 @@ import { TextField, SelectField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
 import { inputClass, smallButtonClass } from '../styles';
+import { withLoader } from '@/components/loading/loader-store';
 
 export function CreateStaffForm() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export function CreateStaffForm() {
     setSubmitting(true);
     setError(null);
     setSuccess(null);
-    const result = await createStaffAccount({ fullName, email, role, password });
+    const result = await withLoader(createStaffAccount({ fullName, email, role, password }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not create account.');
@@ -75,7 +76,7 @@ export function StaffRowEditor({
   async function save() {
     setBusy(true);
     setMessage(null);
-    const result = await updateStaffAccount({ id: staff.id, fullName, role, active });
+    const result = await withLoader(updateStaffAccount({ id: staff.id, fullName, role, active }));
     setBusy(false);
     if (!result.success) {
       setMessage({ error: result.errorMessage });
@@ -90,7 +91,7 @@ export function StaffRowEditor({
     if (!window.confirm(`Reset the password for ${staff.email}?`)) return;
     setBusy(true);
     setMessage(null);
-    const result = await resetStaffAccountPassword({ id: staff.id, password: newPassword });
+    const result = await withLoader(resetStaffAccountPassword({ id: staff.id, password: newPassword }));
     setBusy(false);
     if (!result.success) {
       setMessage({ error: result.errorMessage });

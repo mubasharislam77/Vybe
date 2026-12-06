@@ -7,6 +7,7 @@ import { addOrderNote, resendOrderNotifications, updateOrderPayment, updateOrder
 import { ActionButton } from './ActionButton';
 import { FormMessage } from './FormMessage';
 import { inputClass, smallButtonClass } from './styles';
+import { withLoader } from '@/components/loading/loader-store';
 
 const FULFILLMENT_LABEL: Record<FulfillmentStatus, string> = {
   pending: 'Mark pending',
@@ -55,7 +56,7 @@ export function OrderActions({
     e.preventDefault();
     setNoteBusy(true);
     setNoteMessage(null);
-    const result = await addOrderNote({ orderId, note });
+    const result = await withLoader(addOrderNote({ orderId, note }));
     setNoteBusy(false);
     if (!result.success) {
       setNoteMessage({ error: result.errorMessage });

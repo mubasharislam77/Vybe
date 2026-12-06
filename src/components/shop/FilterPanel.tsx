@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { buildQueryString, getParamArray, getParam } from '@/lib/utils/query-params';
 import { Button } from '@/components/ui/Button';
+import { ColorSwatch } from '@/components/ui/ColorSwatch';
 
 export interface FilterOptions {
   sizes: string[];
@@ -98,24 +99,13 @@ export function FilterPanel({
           {options.colors.map((color) => {
             const active = draft.color.includes(color.name);
             return (
-              <button
+              <ColorSwatch
                 key={color.name}
-                type="button"
-                aria-pressed={active}
-                aria-label={color.name}
-                title={color.name}
+                hex={color.hex}
+                name={color.name}
+                selected={active}
                 onClick={() => toggle('color', color.name)}
-                className={`relative h-11 w-11 rounded-full border-2 transition-all ${
-                  active ? 'border-ink' : 'border-transparent hover:border-ink/40'
-                }`}
-                style={{ backgroundColor: color.hex }}
-              >
-                {active && (
-                  <span className="absolute inset-0 flex items-center justify-center text-xs text-ivory mix-blend-difference">
-                    ✓
-                  </span>
-                )}
-              </button>
+              />
             );
           })}
         </div>

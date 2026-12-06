@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { submitReview } from '@/lib/actions/review.actions';
 import { TextField, TextAreaField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
+import { withLoader } from '@/components/loading/loader-store';
 
 export function ReviewForm({ productId }: { productId: string }) {
   const [rating, setRating] = useState(5);
@@ -16,13 +17,13 @@ export function ReviewForm({ productId }: { productId: string }) {
     setErrorMessage(null);
     const formData = new FormData(e.currentTarget);
 
-    const result = await submitReview({
+    const result = await withLoader(submitReview({
       productId,
       customerName: formData.get('customerName'),
       rating,
       title: formData.get('title') || undefined,
       body: formData.get('body'),
-    });
+    }));
 
     if (result.success) {
       setStatus('done');

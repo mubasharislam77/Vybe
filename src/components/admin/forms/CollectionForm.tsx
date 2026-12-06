@@ -7,6 +7,7 @@ import { slugify } from '@/lib/utils/slug';
 import { TextField, TextAreaField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
+import { withLoader } from '@/components/loading/loader-store';
 
 export interface CollectionFormValues {
   name: string;
@@ -43,7 +44,7 @@ export function CollectionForm({
     e.preventDefault();
     setSubmitting(true);
     setError(null);
-    const result = await saveCollection(collectionId, {
+    const result = await withLoader(saveCollection(collectionId, {
       name,
       slug,
       description: description.trim() || undefined,
@@ -51,7 +52,7 @@ export function CollectionForm({
       isActive,
       startsAt: startsAt || undefined,
       endsAt: endsAt || undefined,
-    });
+    }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not save.');

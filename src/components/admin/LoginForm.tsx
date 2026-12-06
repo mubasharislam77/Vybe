@@ -5,9 +5,11 @@ import { staffLogin, type StaffLoginState } from '@/lib/actions/admin/auth.actio
 import { TextField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from './FormMessage';
+import { useLoaderWhile } from '@/components/loading/loader-store';
 
 export function LoginForm({ next }: { next?: string }) {
   const [state, formAction, pending] = useActionState<StaffLoginState, FormData>(staffLogin, {});
+  useLoaderWhile(pending);
   // React 19 resets uncontrolled form fields after a server action settles;
   // keep the email so a mistyped password doesn't also wipe the address.
   const [email, setEmail] = useState('');

@@ -7,6 +7,7 @@ import { useWishlist } from '@/lib/wishlist/wishlist-context';
 import { PriceTag } from '@/components/ui/PriceTag';
 import { Button } from '@/components/ui/Button';
 import { SizeGuideModal } from './SizeGuideModal';
+import { ColorSwatch } from '@/components/ui/ColorSwatch';
 
 export interface PlainVariant {
   sku: string;
@@ -128,17 +129,12 @@ export function PurchasePanel({
           </p>
           <div className="flex flex-wrap gap-3">
             {colors.map((c) => (
-              <button
+              <ColorSwatch
                 key={c.name}
-                type="button"
-                aria-pressed={selectedColor === c.name}
-                aria-label={c.name}
-                title={c.name}
+                hex={c.hex}
+                name={c.name}
+                selected={selectedColor === c.name}
                 onClick={() => pickColor(c.name)}
-                className={`h-11 w-11 rounded-full border-2 transition-all ${
-                  selectedColor === c.name ? 'border-ink' : 'border-transparent hover:border-ink/40'
-                }`}
-                style={{ backgroundColor: c.hex }}
               />
             ))}
           </div>

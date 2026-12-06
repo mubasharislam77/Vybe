@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CategoryNavNode } from '@/lib/services/catalog.service';
 import type { StoreSettings } from '@/types/domain';
+import { VybeMark } from '@/components/ui/VybeMark';
 
 export default function Footer({
   categories,
@@ -16,7 +17,10 @@ export default function Footer({
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
-            <p className="font-display text-2xl tracking-tight">VYBE</p>
+            <p className="flex items-center gap-3 font-display text-2xl tracking-tight">
+              <VybeMark className="h-8 w-auto text-ivory" />
+              VYBE
+            </p>
             <p className="mt-3 max-w-[22ch] text-sm text-ivory/60">
               Pakistani streetwear for the expressive and unapologetic.
             </p>

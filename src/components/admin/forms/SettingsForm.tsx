@@ -7,6 +7,7 @@ import { TextField, TextAreaField } from '@/components/ui/FormField';
 import { Button } from '@/components/ui/Button';
 import { FormMessage } from '../FormMessage';
 import { inputClass, labelClass, panelPadClass, smallButtonClass } from '../styles';
+import { withLoader } from '@/components/loading/loader-store';
 
 interface ZoneDraft {
   key: string;
@@ -73,7 +74,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
     setSubmitting(true);
     setError(null);
     setSuccess(null);
-    const result = await saveStoreSettings({
+    const result = await withLoader(saveStoreSettings({
       storeName,
       contactPhoneE164: contactPhone.trim(),
       contactEmail: contactEmail.trim(),
@@ -88,7 +89,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
       defaultShippingFeeMinor: Math.round((Number(defaultFee) || 0) * 100),
       freeShippingThresholdMinor: freeThreshold.trim() ? Math.round(Number(freeThreshold) * 100) : undefined,
       bankTransferInstructions: bankInstructions.trim() || undefined,
-    });
+    }));
     setSubmitting(false);
     if (!result.success) {
       setError(result.errorMessage ?? 'Could not save settings.');

@@ -36,10 +36,32 @@ const config: Config = {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        // Loader: ink fills the mark bottom-up, holds, then clears out the top.
+        'vybe-fill': {
+          '0%': { clipPath: 'inset(100% 0 0 0)' },
+          '45%, 60%': { clipPath: 'inset(0 0 0 0)' },
+          '100%': { clipPath: 'inset(0 0 100% 0)' },
+        },
+        'vybe-breathe': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.04)' },
+        },
+        'vybe-pulse': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.45' },
+        },
+        'vybe-shuttle': {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(300%)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         marquee: 'marquee 26s linear infinite',
+        'vybe-fill': 'vybe-fill 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+        'vybe-breathe': 'vybe-breathe 1.6s ease-in-out infinite',
+        'vybe-pulse': 'vybe-pulse 1.4s ease-in-out infinite',
+        'vybe-shuttle': 'vybe-shuttle 1.1s ease-in-out infinite',
       },
       letterSpacing: {
         widest2: '0.22em',
