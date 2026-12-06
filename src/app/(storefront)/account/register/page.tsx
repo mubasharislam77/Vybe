@@ -11,19 +11,18 @@ export default async function CustomerRegisterPage({ searchParams }: { searchPar
   const session = await auth();
   if (session?.user?.role === 'customer') redirect('/account');
   const { next } = await searchParams;
-  const nextQs = next ? `?next=${encodeURIComponent(next)}` : '';
 
   return (
     <AuthShell
-      eyebrow="Join VYBE"
-      title="Create account"
+      mode="register"
+      title="Join VYBE"
       intro="Takes 30 seconds. Your orders and wishlist stay with you."
-      image={{ src: '/shoot/insan-athar-cream-man.jpg', alt: 'Model wearing the Innamal Insan Athar hoodie in cream' }}
+      next={next}
       footer={
         <p>
-          Already have an account?{' '}
-          <Link href={`/account/login${nextQs}`} className="font-medium text-ink underline underline-offset-4 hover:text-burgundy">
-            Sign in
+          Just browsing?{' '}
+          <Link href="/shop" className="font-medium text-ink underline-offset-4 hover:text-burgundy hover:underline">
+            You can order without an account
           </Link>
         </p>
       }

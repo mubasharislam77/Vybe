@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </div>
         <div className="space-y-1 p-3">
           <h3 className="text-sm text-ink transition-colors group-hover:text-burgundy">{product.title}</h3>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
             <PriceTag
               minPriceMinor={product.minPriceMinor}
               maxPriceMinor={product.maxPriceMinor}
@@ -75,15 +75,20 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               size="sm"
             />
             {product.colors && product.colors.length > 1 && (
-              <span className="flex items-center gap-1" aria-label={`${product.colors.length} colours: ${product.colors.map((c) => c.name).join(', ')}`}>
-                {product.colors.map((c) => (
+              <span className="flex shrink-0 items-center gap-1" aria-label={`${product.colors.length} colours: ${product.colors.map((c) => c.name).join(', ')}`}>
+                {product.colors.slice(0, 3).map((c) => (
                   <span
                     key={c.name}
                     title={c.name}
-                    className="h-3.5 w-3.5 rounded-full border border-ink/40 shadow-[inset_0_1px_1px_rgba(23,23,23,0.15)]"
+                    className="h-3.5 w-3.5 shrink-0 rounded-full border border-ink/40 shadow-[inset_0_1px_1px_rgba(23,23,23,0.15)]"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
+                {product.colors.length > 3 && (
+                  <span className="text-[11px] tabular-nums text-ink-400" aria-hidden="true">
+                    +{product.colors.length - 3}
+                  </span>
+                )}
               </span>
             )}
           </div>
