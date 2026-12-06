@@ -4,9 +4,9 @@ import { Container } from '@/components/ui/Container';
 import { RevealOnScroll } from '@/components/ui/ScrollReveal';
 
 const AUDIENCES: { value: 'men' | 'women' | 'unisex'; label: string; image: string }[] = [
-  { value: 'men', label: 'Men', image: '/products/hoodie-02.jpg' },
-  { value: 'women', label: 'Women', image: '/products/street-02.jpg' },
-  { value: 'unisex', label: 'Unisex', image: '/products/tee-02.jpg' },
+  { value: 'men', label: 'Men', image: '/shoot/insan-athar-cream-man.jpg' },
+  { value: 'women', label: 'Women', image: '/shoot/waqt-cream-woman.jpg' },
+  { value: 'unisex', label: 'Unisex', image: '/shoot/khwab-black-woman.jpg' },
 ];
 
 export function ShopByAudience() {
@@ -25,7 +25,7 @@ export function ShopByAudience() {
                   alt=""
                   fill
                   sizes="(min-width: 640px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                 <p className="absolute bottom-6 left-6 font-display text-2xl uppercase tracking-tight text-ivory sm:text-3xl">

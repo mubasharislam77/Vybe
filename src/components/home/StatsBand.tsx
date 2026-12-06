@@ -11,19 +11,17 @@ export function StatsBand({ productCount }: { productCount: number }) {
             <p className="font-display text-4xl text-lime sm:text-5xl">
               <CountUp value={productCount} suffix="+" />
             </p>
-            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Styles live</p>
+            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Designs live</p>
           </RevealOnScroll>
           <RevealOnScroll delay={0.08} y={16}>
-            <p className="font-display text-4xl text-lime sm:text-5xl">
-              <CountUp value={240} suffix=" GSM" />
-            </p>
-            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Heavyweight cotton</p>
+            <p className="font-display text-4xl text-lime sm:text-5xl">S–XXL</p>
+            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Oversized, unisex fit</p>
           </RevealOnScroll>
           <RevealOnScroll delay={0.16} y={16}>
             <p className="font-display text-4xl text-lime sm:text-5xl">
-              <CountUp value={7} />
+              <CountUp value={10} />
             </p>
-            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Day easy returns</p>
+            <p className="mt-2 text-xs uppercase tracking-widest2 text-ivory/60">Days, made to order</p>
           </RevealOnScroll>
           <RevealOnScroll delay={0.24} y={16}>
             <p className="font-display text-4xl text-lime sm:text-5xl">COD</p>

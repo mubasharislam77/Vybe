@@ -122,7 +122,10 @@ export async function listProducts(query: ListingQuery): Promise<ListingResult> 
     if (!collectionId) return { items: [], nextCursor: null };
     scalarMatch.collectionIds = collectionId;
   }
-  if (query.audience) scalarMatch.audience = query.audience;
+  // Unisex pieces belong in both the men's and the women's edit.
+  if (query.audience) {
+    scalarMatch.audience = query.audience === 'unisex' ? 'unisex' : { $in: [query.audience, 'unisex'] };
+  }
   if (query.tag) scalarMatch.tags = query.tag;
 
   const pipeline: Document[] = [];

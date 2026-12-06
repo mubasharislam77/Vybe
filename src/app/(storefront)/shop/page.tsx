@@ -13,7 +13,7 @@ export default async function ShopAllPage({
   return (
     <ShopListingPage
       title="Shop All"
-      description="Every piece in the current catalog — tees, hoodies, sweatshirts, and everything in between."
+      description="Every piece in the current drop: oversized hoodies with poetry, calligraphy and art on the back."
       basePath="/shop"
       searchParams={params}
     />

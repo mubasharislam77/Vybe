@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     template: '%s — VybeTheBrand',
   },
   description:
-    'VybeTheBrand is Pakistani streetwear for the expressive and unapologetic — oversized tees, hoodies, and sweatshirts built for the culture.',
-  keywords: ['VybeTheBrand', 'Pakistani streetwear', 'hoodies', 'oversized tees', 'desi fashion'],
+    'VybeTheBrand is Pakistani streetwear for the expressive and unapologetic — oversized hoodies with Urdu poetry, Arabic calligraphy and desi art on the back.',
+  keywords: ['VybeTheBrand', 'VYBE', 'Pakistani streetwear', 'oversized hoodies', 'Urdu calligraphy hoodie', 'Urdu poetry hoodie', 'desi fashion'],
   openGraph: {
     title: 'VybeTheBrand — Pakistani Streetwear',
-    description: 'Oversized tees, hoodies, and sweatshirts built for the culture.',
+    description: 'Oversized hoodies with Urdu poetry, Arabic calligraphy and desi art on the back.',
     type: 'website',
     siteName: 'VybeTheBrand',
   },

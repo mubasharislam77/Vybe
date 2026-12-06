@@ -18,14 +18,15 @@ export function BrandStory() {
           </h2>
           <p className="mt-6 text-base text-ink-600 sm:text-lg">
             VybeTheBrand started as a question: why does streetwear from here always have to borrow
-            someone else&apos;s language? We build heavyweight basics and graphic pieces that speak in
-            ours — cut for the culture, made to be worn hard and often.
+            someone else&apos;s language? So we put ours on the back: Urdu poetry, Arabic
+            calligraphy, Saraiki lyrics, and the art of the cities we grew up in. Cut oversized, made
+            to be worn hard and often.
           </p>
           <Link
-            href="/about"
+            href="/collections/the-first-drop"
             className="mt-6 inline-block text-sm font-medium text-ink underline-offset-4 hover:text-burgundy hover:underline"
           >
-            Read more about the brand →
+            Shop the first drop →
           </Link>
         </RevealOnScroll>
       </Container>

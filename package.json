@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:seed:bench": "tsx scripts/seed.ts --count=10000",
     "provision:admin": "tsx scripts/provision-admin.ts",
-    "staff:add": "tsx scripts/add-staff.ts"
+    "staff:add": "tsx scripts/add-staff.ts",
+    "catalog:import": "tsx scripts/import-catalog.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

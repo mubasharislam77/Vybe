@@ -32,7 +32,7 @@ export default async function Home() {
   const [categories, settings, latestDrop, featured, tags, productCount] = await Promise.all([
     getCategoryNav(),
     getStoreSettings(),
-    listProducts(listingQuerySchema.parse({ collection: 'monsoon-drop', sort: 'newest' })),
+    listProducts(listingQuerySchema.parse({ collection: 'the-first-drop', sort: 'newest' })),
     listFeatured(8),
     getDistinctTags(),
     countPublishedProducts(),
@@ -43,12 +43,12 @@ export default async function Home() {
   return (
     <AmbientScrollProvider>
       <Hero />
-      <ScrollMarqueeBand text="VYBE • NEW DROP • DESI ROOTS, GLOBAL VIBE" tone="lime" />
+      <ScrollMarqueeBand text="VYBE • THE FIRST DROP • DESI ROOTS, GLOBAL VIBE" tone="lime" />
       <FeaturedCategories categories={categories} />
       <ProductRail
         title="Latest Drop"
-        description="Monsoon Drop — the season's first capsule."
-        viewAllHref="/collections/monsoon-drop"
+        description="The First Drop: six oversized hoodies with Urdu, Arabic and Saraiki on the back."
+        viewAllHref="/collections/the-first-drop"
         products={latestDrop.items.map(toProductCardData)}
       />
       <Lookbook />

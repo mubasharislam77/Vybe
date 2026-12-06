@@ -6,7 +6,8 @@ import type { ProductCardData } from '@/components/ui/ProductCard';
 export interface CategoryNavNode {
   slug: string;
   name: string;
-  children: { slug: string; name: string }[];
+  imageUrl?: string;
+  children: { slug: string; name: string; imageUrl?: string }[];
 }
 
 export async function getCategoryNav(): Promise<CategoryNavNode[]> {
@@ -20,7 +21,8 @@ export async function getCategoryNav(): Promise<CategoryNavNode[]> {
   return roots.map((root) => ({
     slug: root.slug,
     name: root.name,
-    children: (byParent.get(root._id.toString()) ?? []).map((c) => ({ slug: c.slug, name: c.name })),
+    imageUrl: root.imageUrl,
+    children: (byParent.get(root._id.toString()) ?? []).map((c) => ({ slug: c.slug, name: c.name, imageUrl: c.imageUrl })),
   }));
 }
 

@@ -3,11 +3,14 @@ import { Container } from '@/components/ui/Container';
 import { RevealOnScroll } from '@/components/ui/ScrollReveal';
 
 const TAG_LABELS: Record<string, string> = {
-  graphic: 'Graphic',
-  minimal: 'Minimal',
-  cultural: 'Cultural',
-  anime: 'Anime',
-  seasonal: 'Seasonal',
+  calligraphy: 'Calligraphy',
+  poetry: 'Poetry',
+  art: 'Art',
+  heritage: 'Heritage',
+  typography: 'Typography',
+  urdu: 'Urdu',
+  arabic: 'Arabic',
+  saraiki: 'Saraiki',
 };
 
 export function TagExplorer({ tags }: { tags: string[] }) {

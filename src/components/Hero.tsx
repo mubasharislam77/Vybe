@@ -13,9 +13,9 @@ const fadeUp = {
 };
 
 const QUICK_CATEGORIES = [
-  { label: 'Hoodies', href: '/category/hoodies' },
-  { label: 'Tees', href: '/category/t-shirts' },
-  { label: 'Sweatshirts', href: '/category/sweatshirts' },
+  { label: 'Calligraphy', href: '/category/calligraphy' },
+  { label: 'Graphic Art', href: '/category/graphic-art' },
+  { label: 'Poetry & Lyrics', href: '/category/poetry-and-lyrics' },
 ];
 
 const SIDE_TAGS = [
@@ -84,8 +84,8 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-5 max-w-md text-base text-ink-600 sm:text-lg"
           >
-            Desi roots, global vibe. Oversized tees, hoodies, and sweatshirts built for the culture —
-            heavyweight fabric, bold graphics, zero compromise.
+            Desi roots, global vibe. Oversized hoodies that carry Urdu, Arabic and Saraiki on the
+            back: poetry, heritage and art, printed big.
           </motion.p>
 
           <motion.div
@@ -119,14 +119,14 @@ export default function Hero() {
             >
               Shop New Arrivals
             </Link>
-            <Link href="/shop" className="group inline-flex items-center gap-3">
+            <a href="#lookbook" className="group inline-flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-ivory">
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M4 2.5v11l10-5.5-10-5.5Z" />
                 </svg>
               </span>
-              <span className="font-display text-xs uppercase tracking-widest2 text-ink">Watch Lookbook</span>
-            </Link>
+              <span className="font-display text-xs uppercase tracking-widest2 text-ink">View Lookbook</span>
+            </a>
           </motion.div>
         </motion.div>
 
@@ -159,17 +159,13 @@ export default function Hero() {
           >
             <Image
               src="/hero2.png"
-              alt="VybeTheBrand model wearing the latest drop"
+              alt="Model wearing the VYBE Chhalray Chhalray Wal hoodie"
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-contain object-bottom"
             />
           </motion.div>
-
-          <div className="absolute bottom-2 left-8 z-10 font-display text-[10px] uppercase tracking-widest2 text-ink/40 sm:left-12">
-            Sample photography — replace before launch
-          </div>
 
           {/* scroll cue */}
           <div className="absolute bottom-6 right-6 z-10 hidden flex-col gap-2 lg:flex">

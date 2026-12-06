@@ -5,7 +5,6 @@ import { ProductView } from '@/components/product/ProductView';
 import { RelatedProducts } from '@/components/product/RelatedProducts';
 import { ReviewsSection } from '@/components/product/ReviewsSection';
 import { Container } from '@/components/ui/Container';
-import { formatPKR } from '@/lib/utils/money';
 
 export async function generateMetadata({
   params,
@@ -92,7 +91,6 @@ export default async function ProductPage({
         <div className="mt-16 max-w-3xl">
           <h2 className="mb-3 font-display text-xl uppercase tracking-widest2 text-ink">Description</h2>
           <p className="whitespace-pre-line text-sm text-ink-600">{product.description}</p>
-          <p className="mt-4 text-xs text-ink-400">Sample product — pricing shown from {formatPKR(minPrice)}.</p>
         </div>
       </Container>
 
