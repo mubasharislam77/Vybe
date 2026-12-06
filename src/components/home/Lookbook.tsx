@@ -1,68 +1,67 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { ScrollSpin, ScrollDrift } from '@/components/ui/ScrollMotion';
-import { RingShape, SquareOutline } from '@/components/ui/Shapes';
-import { useLocalScrollProgress, ParallaxLayer } from '@/components/ui/ScrollParallax';
+import { ScrollSpin } from '@/components/ui/ScrollMotion';
+import { RingShape } from '@/components/ui/Shapes';
+import { RevealOnScroll } from '@/components/ui/ScrollReveal';
 
-const FRAMES = [
-  { src: '/shoot/chhalray-cream-woman.jpg', alt: 'Chhalray Chhalray Wal hoodie in cream, back view', href: '/products/chhalray-chhalray-wal-hoodie', distance: 14 },
-  { src: '/shoot/khwab-black-man.jpg', alt: 'Khwab Khayal Jazbaat hoodie in black, back view', href: '/products/khwab-khayal-jazbaat-hoodie', distance: 22 },
-  { src: '/shoot/insan-athar-black-man.jpg', alt: 'Innamal Insan Athar hoodie in black, back view', href: '/products/innamal-insan-athar-hoodie', distance: 28 },
-];
+export interface LookbookFrame {
+  url: string;
+  alt: string;
+  slug: string;
+  title: string;
+}
 
-export function Lookbook() {
-  const { ref, scrollYProgress } = useLocalScrollProgress<HTMLElement>();
+// Alternating heights give the grid a magazine rhythm instead of a uniform wall.
+const ASPECTS = ['aspect-[3/4]', 'aspect-[9/14]', 'aspect-[9/14]', 'aspect-[3/4]'];
+
+/** Masonry lookbook built from the live catalog's photos; every frame links to its product. */
+export function Lookbook({ frames }: { frames: LookbookFrame[] }) {
+  if (frames.length === 0) return null;
 
   return (
-    <section ref={ref} id="lookbook" className="grain relative overflow-hidden bg-ink py-16 text-ivory sm:py-24">
-      <ScrollSpin factor={0.07} className="absolute -right-16 top-0 z-0 hidden lg:block">
-        <RingShape size={260} color="lime" opacity={0.15} />
+    <section id="lookbook" className="relative overflow-hidden bg-ivory py-16 sm:py-24" aria-labelledby="lookbook-heading">
+      <ScrollSpin factor={0.07} className="absolute -right-16 top-10 z-0 hidden lg:block">
+        <RingShape size={260} color="burgundy" opacity={0.1} />
       </ScrollSpin>
-      <ScrollDrift factor={0.1} axis="y" className="absolute bottom-0 left-[4%] z-0 hidden sm:block">
-        <SquareOutline size={120} color="ivory" opacity={0.08} />
-      </ScrollDrift>
       <Container className="relative z-10">
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-2 font-display text-xs uppercase tracking-widest2 text-lime">The Lookbook</p>
-            <h2 className="font-display text-3xl uppercase tracking-tight sm:text-5xl">The First Drop.</h2>
+        <RevealOnScroll y={18}>
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-2 font-display text-xs uppercase tracking-widest2 text-burgundy">The Lookbook</p>
+              <h2 id="lookbook-heading" className="font-display text-3xl uppercase tracking-tight text-ink sm:text-5xl">
+                Worn on the floor.
+              </h2>
+            </div>
+            <Link href="/shop" className="text-sm text-ink-600 underline-offset-4 hover:text-ink hover:underline">
+              Shop every look →
+            </Link>
           </div>
-          <Link href="/shop" className="text-sm text-ivory/70 underline-offset-4 hover:text-ivory hover:underline">
-            Shop the edit →
-          </Link>
-        </div>
+        </RevealOnScroll>
 
-        {/* Each frame drifts at a different, modest rate (14/22/28px) as the
-            section scrolls through the viewport — a parallax grid, kept
-            small on purpose: the earlier, larger-offset version forced a
-            bigger image bleed (more pixels to paint per frame) and sat
-            under the grain overlay's mix-blend-mode layer, which is
-            expensive to recompute against continuously moving content. */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {FRAMES.map((frame, i) => (
-            <Link
-              key={frame.src}
-              href={frame.href}
-              aria-label={frame.alt}
-              className={`relative block overflow-hidden ${i === 0 ? 'sm:col-span-2 sm:row-span-2 aspect-[4/5] sm:aspect-[4/5]' : 'aspect-[4/5]'}`}
-            >
-              <ParallaxLayer
-                progress={scrollYProgress}
-                distance={frame.distance}
-                className="absolute -inset-y-8 inset-x-0 will-change-transform"
+        <div className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+          {frames.map((f, i) => (
+            <RevealOnScroll key={f.url} delay={(i % 4) * 0.06} y={30} className="mb-3 break-inside-avoid sm:mb-4">
+              <Link
+                href={`/products/${f.slug}`}
+                className={`group relative block overflow-hidden bg-ink/5 ${ASPECTS[i % ASPECTS.length]}`}
+                aria-label={`${f.alt}. Shop the ${f.title}`}
               >
                 <Image
-                  src={frame.src}
-                  alt={frame.alt}
+                  src={f.url}
+                  alt={f.alt}
                   fill
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  className="object-cover object-[50%_30%]"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                  className="object-cover object-[50%_30%] transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
-              </ParallaxLayer>
-            </Link>
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/80 via-transparent to-transparent p-3 opacity-100 transition-opacity duration-300 sm:p-4 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                  <span className="flex w-full items-center justify-between gap-2 text-ivory">
+                    <span className="font-display text-xs uppercase tracking-widest2 sm:text-sm">{f.title.replace(/ Hoodie$/, '')}</span>
+                    <span aria-hidden="true" className="text-lime">→</span>
+                  </span>
+                </div>
+              </Link>
+            </RevealOnScroll>
           ))}
         </div>
       </Container>

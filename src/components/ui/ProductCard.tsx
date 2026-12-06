@@ -11,6 +11,9 @@ export interface ProductCardData {
   title: string;
   imageUrl: string;
   imageAlt: string;
+  /** Second photo, cross-faded in on hover. */
+  hoverImageUrl?: string;
+  colors?: { name: string; hex: string }[];
   minPriceMinor: number;
   maxPriceMinor: number;
   compareAtMinor: number | null;
@@ -39,8 +42,23 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             alt={product.imageAlt}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
+              product.hoverImageUrl ? 'sm:group-hover:opacity-0' : ''
+            }`}
           />
+          {product.hoverImageUrl && (
+            <Image
+              src={product.hoverImageUrl}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              className="hidden object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 motion-reduce:transition-none sm:block"
+            />
+          )}
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full bg-ink/85 py-2.5 text-center font-display text-[11px] uppercase tracking-widest2 text-ivory transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none sm:block">
+            View design →
+          </span>
           {badge && (
             <div className="absolute left-2 top-2">
               <Badge tone={badge.tone}>{badge.label}</Badge>
@@ -49,12 +67,26 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         </div>
         <div className="space-y-1 p-3">
           <h3 className="text-sm text-ink transition-colors group-hover:text-burgundy">{product.title}</h3>
-          <PriceTag
-            minPriceMinor={product.minPriceMinor}
-            maxPriceMinor={product.maxPriceMinor}
-            compareAtMinor={product.compareAtMinor}
-            size="sm"
-          />
+          <div className="flex items-center justify-between gap-2">
+            <PriceTag
+              minPriceMinor={product.minPriceMinor}
+              maxPriceMinor={product.maxPriceMinor}
+              compareAtMinor={product.compareAtMinor}
+              size="sm"
+            />
+            {product.colors && product.colors.length > 1 && (
+              <span className="flex items-center gap-1" aria-label={`${product.colors.length} colours: ${product.colors.map((c) => c.name).join(', ')}`}>
+                {product.colors.map((c) => (
+                  <span
+                    key={c.name}
+                    title={c.name}
+                    className="h-3 w-3 rounded-full border border-ink/25"
+                    style={{ backgroundColor: c.hex }}
+                  />
+                ))}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
 

@@ -39,6 +39,8 @@ export interface ListingItem {
   matchedMinPrice: number;
   matchedMaxPrice: number;
   matchedCompareAtMinPrice: number | null;
+  /** Distinct colourways across all variants, for swatch dots on cards. */
+  colors: { name: string; hex: string }[];
 }
 
 export interface ListingResult {
@@ -151,6 +153,9 @@ export async function listProducts(query: ListingQuery): Promise<ListingResult> 
       matchedMinPrice: { $min: '$matchedVariants.priceMinor' },
       matchedMaxPrice: { $max: '$matchedVariants.priceMinor' },
       matchedCompareAtMinPrice: { $min: '$matchedVariants.compareAtPriceMinor' },
+      colors: {
+        $setUnion: [{ $map: { input: '$variants', as: 'v', in: { name: '$$v.colorName', hex: '$$v.colorSwatchHex' } } }],
+      },
     },
   });
 
@@ -179,6 +184,7 @@ export async function listProducts(query: ListingQuery): Promise<ListingResult> 
       matchedMinPrice: 1,
       matchedMaxPrice: 1,
       matchedCompareAtMinPrice: 1,
+      colors: 1,
     },
   });
 

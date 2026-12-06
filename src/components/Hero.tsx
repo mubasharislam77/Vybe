@@ -6,6 +6,14 @@ import { motion, useTransform, useReducedMotion } from 'framer-motion';
 import { ScrollSpin, ScrollDrift } from '@/components/ui/ScrollMotion';
 import { RingShape, DiamondShape } from '@/components/ui/Shapes';
 import { useLocalScrollProgress } from '@/components/ui/ScrollParallax';
+import { formatPKR } from '@/lib/utils/money';
+
+export interface HeroSpotlight {
+  slug: string;
+  title: string;
+  priceMinor: number;
+  imageUrl?: string;
+}
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -25,7 +33,7 @@ const SIDE_TAGS = [
   { label: 'Shop All', href: '/shop' },
 ];
 
-export default function Hero() {
+export default function Hero({ spotlight }: { spotlight?: HeroSpotlight }) {
   const { ref, scrollYProgress } = useLocalScrollProgress<HTMLElement>(['start start', 'end start']);
   const reduceMotion = useReducedMotion();
 
@@ -166,6 +174,40 @@ export default function Hero() {
               className="object-contain object-bottom"
             />
           </motion.div>
+
+          {/* "Now wearing" chip: links the hero model straight to the product */}
+          {spotlight && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute bottom-8 left-8 z-20 sm:bottom-12 sm:left-12"
+            >
+              <Link
+                href={`/products/${spotlight.slug}`}
+                className="group flex items-center gap-3 bg-ivory/95 p-2 pr-4 shadow-[0_12px_30px_-12px_rgba(23,23,23,0.45)] backdrop-blur transition-transform hover:-translate-y-0.5"
+              >
+                {spotlight.imageUrl && (
+                  <span className="relative h-14 w-11 shrink-0 overflow-hidden bg-ink/5">
+                    <Image src={spotlight.imageUrl} alt="" fill sizes="44px" className="object-cover object-top" />
+                  </span>
+                )}
+                <span className="flex flex-col">
+                  <span className="flex items-center gap-1.5 font-display text-[10px] uppercase tracking-widest2 text-burgundy">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-burgundy opacity-60 motion-reduce:animate-none" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-burgundy" />
+                    </span>
+                    Now wearing
+                  </span>
+                  <span className="text-sm font-medium text-ink">{spotlight.title}</span>
+                  <span className="text-xs text-ink-600">
+                    {formatPKR(spotlight.priceMinor)} <span className="ml-1 text-ink transition-transform group-hover:translate-x-0.5">→</span>
+                  </span>
+                </span>
+              </Link>
+            </motion.div>
+          )}
 
           {/* scroll cue */}
           <div className="absolute bottom-6 right-6 z-10 hidden flex-col gap-2 lg:flex">

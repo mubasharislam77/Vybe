@@ -32,6 +32,8 @@ export function toProductCardData(item: ListingItem): ProductCardData {
     title: item.title,
     imageUrl: item.images[0]?.url ?? '/products/tee-01.jpg',
     imageAlt: item.images[0]?.alt ?? item.title,
+    hoverImageUrl: item.images[1]?.url,
+    colors: item.colors ?? [],
     minPriceMinor: item.matchedMinPrice,
     maxPriceMinor: item.matchedMaxPrice,
     compareAtMinor: item.matchedCompareAtMinPrice ?? null,
@@ -48,10 +50,68 @@ export function productToCardData(product: Product): ProductCardData {
     title: product.title,
     imageUrl: product.images[0]?.url ?? '/products/tee-01.jpg',
     imageAlt: product.images[0]?.alt ?? product.title,
+    hoverImageUrl: product.images[1]?.url,
+    colors: productColorways(product).map(({ name, hex }) => ({ name, hex })),
     minPriceMinor: Math.min(...prices),
     maxPriceMinor: Math.max(...prices),
     compareAtMinor: product.variants.find((v) => v.compareAtPriceMinor)?.compareAtPriceMinor ?? null,
     featured: product.featured,
     fulfillment: product.fulfillment,
+  };
+}
+
+export interface Colorway {
+  name: string;
+  hex: string;
+  images: { url: string; alt: string }[];
+}
+
+/** One entry per colour, in variant order, with that colour's own photos (falling back to the product's). */
+export function productColorways(product: Product): Colorway[] {
+  const seen = new Map<string, Colorway>();
+  for (const v of product.variants) {
+    if (seen.has(v.colorName)) continue;
+    const imgs = v.images.length ? v.images : product.images;
+    seen.set(v.colorName, {
+      name: v.colorName,
+      hex: v.colorSwatchHex,
+      images: [...imgs].sort((a, b) => a.order - b.order).map((i) => ({ url: i.url, alt: i.alt })),
+    });
+  }
+  return [...seen.values()];
+}
+
+/** Plain, client-safe shape for the homepage storytelling sections. */
+export interface ShowcaseProduct {
+  slug: string;
+  title: string;
+  priceMinor: number;
+  /** The line printed on the back (first line of the description). */
+  line: string;
+  /** True when the line is in Urdu/Arabic script, so it renders right-to-left in the display face. */
+  lineIsRtl: boolean;
+  /** English meaning, when the description gives one on the next line. */
+  meaning?: string;
+  /** First descriptive paragraph after the line. */
+  blurb?: string;
+  colorways: Colorway[];
+}
+
+const RTL_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+export function toShowcaseProduct(product: Product): ShowcaseProduct {
+  const paragraphs = product.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const [first = '', second] = paragraphs;
+  const [line = product.title, maybeMeaning] = first.split('\n').map((l) => l.trim());
+  const lineIsRtl = RTL_SCRIPT.test(line);
+  return {
+    slug: product.slug,
+    title: product.title,
+    priceMinor: Math.min(...product.variants.map((v) => v.priceMinor)),
+    line,
+    lineIsRtl,
+    meaning: lineIsRtl ? maybeMeaning : undefined,
+    blurb: second && !second.startsWith('•') ? second : undefined,
+    colorways: productColorways(product),
   };
 }
