@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProductBySlug } from '@/lib/repositories/products.repo';
+import Link from 'next/link';
+import { getProductBySlug, listStyleSiblings } from '@/lib/repositories/products.repo';
+import { listCategoryTree } from '@/lib/repositories/categories.repo';
+import { ColourSiblings } from '@/components/product/ColourSiblings';
 import { ProductView } from '@/components/product/ProductView';
 import { RelatedProducts } from '@/components/product/RelatedProducts';
 import { ReviewsSection } from '@/components/product/ReviewsSection';
@@ -34,6 +37,22 @@ export default async function ProductPage({
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
+  const [siblings, categories] = await Promise.all([
+    product.styleGroup ? listStyleSiblings(product.styleGroup) : Promise.resolve([]),
+    listCategoryTree(),
+  ]);
+  // Breadcrumb: the product's top-level category, then its first sub-category under it.
+  const own = categories.filter((c) => product.categoryIds.some((id) => id.equals(c._id)));
+  const root = own.find((c) => c.parentId === null);
+  const sub = root ? own.find((c) => c.parentId?.equals(root._id)) : undefined;
+  const crumbs = [
+    { href: '/shop', label: 'Shop' },
+    ...(root ? [{ href: `/category/${root.slug}`, label: root.name }] : []),
+    ...(sub ? [{ href: `/category/${sub.slug}`, label: sub.name }] : []),
+  ];
+  // Sock photography is square; hoodies are shot portrait.
+  const imageAspect = root?.slug === 'socks' ? 'square' : 'portrait';
+
   const prices = product.variants.map((v) => v.priceMinor);
   const minPrice = Math.min(...prices);
   const inStock = product.variants.some(
@@ -60,11 +79,20 @@ export default async function ProductPage({
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Container className="py-10 lg:py-16">
-        <nav aria-label="Breadcrumb" className="mb-8 text-xs text-ink-400">
-          <a href="/shop" className="hover:text-ink">
-            Shop
-          </a>{' '}
-          / <span className="text-ink">{product.title}</span>
+        <nav aria-label="Breadcrumb" className="mb-8">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-400">
+            {crumbs.map((c) => (
+              <li key={c.href} className="flex items-center gap-2">
+                <Link href={c.href} className="transition-colors hover:text-ink">
+                  {c.label}
+                </Link>
+                <span aria-hidden="true">/</span>
+              </li>
+            ))}
+            <li aria-current="page" className="text-ink">
+              {product.title}
+            </li>
+          </ol>
         </nav>
 
         <ProductView
@@ -86,6 +114,10 @@ export default async function ProductPage({
           fabric={product.fabric}
           fit={product.fit}
           careInstructions={product.careInstructions}
+          imageAspect={imageAspect}
+          colourSlot={
+            siblings.length > 1 ? <ColourSiblings siblings={siblings} currentSlug={product.slug} /> : undefined
+          }
         />
 
         <div className="mt-16 max-w-3xl">

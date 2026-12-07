@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { ShopListingPage } from '@/components/shop/ShopListingPage';
 import { getCategoryBySlug } from '@/lib/repositories/categories.repo';
 import type { SearchParamsInput } from '@/lib/utils/query-params';
+import { CategoryChips } from '@/components/shop/CategoryChips';
+import { getCategoryById } from '@/lib/repositories/categories.repo';
 
 export async function generateMetadata({
   params,
@@ -11,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
-  return { title: category?.name ?? 'Category' };
+  return { title: category?.name ?? 'Category', description: category?.description };
 }
 
 export default async function CategoryPage({
@@ -24,6 +26,7 @@ export default async function CategoryPage({
   const { slug } = await params;
   const [category, resolvedSearchParams] = await Promise.all([getCategoryBySlug(slug), searchParams]);
   if (!category) notFound();
+  const parent = category.parentId ? await getCategoryById(category.parentId.toString()) : null;
 
   return (
     <ShopListingPage
@@ -32,6 +35,8 @@ export default async function CategoryPage({
       basePath={`/category/${slug}`}
       searchParams={resolvedSearchParams}
       forced={{ category: slug }}
+      eyebrow={parent ? parent.name : 'Shop by category'}
+      subnav={<CategoryChips slug={slug} />}
     />
   );
 }

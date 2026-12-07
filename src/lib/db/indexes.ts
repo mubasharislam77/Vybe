@@ -16,6 +16,7 @@ export async function createAllIndexes(db: Db) {
   await products.createIndex({ slug: 1 }, { unique: true, name: 'uniq_slug' });
   await products.createIndex({ 'variants.sku': 1 }, { unique: true, sparse: true, name: 'uniq_variant_sku' });
   await products.createIndex({ status: 1, featured: 1, createdAt: -1 }, { name: 'featured_newest' });
+  await products.createIndex({ styleGroup: 1, status: 1 }, { sparse: true, name: 'style_group' });
   await products.createIndex({ status: 1, categoryIds: 1, createdAt: -1 }, { name: 'category_newest' });
   await products.createIndex({ status: 1, collectionIds: 1, createdAt: -1 }, { name: 'collection_newest' });
   await products.createIndex({ status: 1, audience: 1, createdAt: -1 }, { name: 'audience_newest' });

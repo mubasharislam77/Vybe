@@ -32,6 +32,12 @@ export const productInputSchema = z.object({
   categoryIds: z.array(objectIdSchema).default([]),
   collectionIds: z.array(objectIdSchema).default([]),
   tags: z.array(z.string().trim().min(1).max(40)).default([]),
+  styleGroup: z
+    .string()
+    .trim()
+    .max(60)
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Colour group must be lowercase, hyphenated')
+    .optional(),
   audience: z.enum(['men', 'women', 'unisex']),
   images: z.array(productImageSchema).min(1, 'At least one product image is required'),
   videoUrl: z.url().optional(),

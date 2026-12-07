@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Gallery, type GalleryImage } from './Gallery';
 import { PurchasePanel, type PlainVariant } from './PurchasePanel';
 
@@ -14,6 +14,8 @@ export function ProductView({
   fabric,
   fit,
   careInstructions,
+  colourSlot,
+  imageAspect = 'portrait',
 }: {
   slug: string;
   title: string;
@@ -24,6 +26,8 @@ export function ProductView({
   fabric?: string;
   fit?: string;
   careInstructions?: string;
+  colourSlot?: ReactNode;
+  imageAspect?: 'portrait' | 'square';
 }) {
   const [activeVariant, setActiveVariant] = useState<PlainVariant | null>(variants[0] ?? null);
 
@@ -32,7 +36,7 @@ export function ProductView({
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-      <Gallery images={images} title={title} />
+      <Gallery images={images} title={title} aspect={imageAspect} />
       <PurchasePanel
         slug={slug}
         title={title}
@@ -42,6 +46,7 @@ export function ProductView({
         fabric={fabric}
         fit={fit}
         careInstructions={careInstructions}
+        colourSlot={colourSlot}
         onVariantChange={setActiveVariant}
       />
     </div>

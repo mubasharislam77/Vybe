@@ -13,6 +13,7 @@ import { ScrollSpin, ScrollDrift } from '@/components/ui/ScrollMotion';
 import { RingShape, DiamondShape } from '@/components/ui/Shapes';
 import { RevealOnScroll } from '@/components/ui/ScrollReveal';
 import type { SearchParamsInput } from '@/lib/utils/query-params';
+import type { ReactNode } from 'react';
 
 function stripUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
   const out: Partial<T> = {};
@@ -29,6 +30,8 @@ export async function ShopListingPage({
   searchParams,
   forced,
   defaults,
+  subnav,
+  eyebrow = 'The Full Range',
 }: {
   title: string;
   description?: string;
@@ -38,6 +41,9 @@ export async function ShopListingPage({
   forced?: Partial<ListingQuery>;
   /** Used only when the user hasn't set that field via the URL — e.g. "best sellers" default sort, still overridable. */
   defaults?: Partial<ListingQuery>;
+  /** Rendered above the results, e.g. sub-category chips. */
+  subnav?: ReactNode;
+  eyebrow?: string;
 }) {
   // Omit keys entirely when absent from the URL — `{...a, key: undefined}`
   // would otherwise clobber a default even though the user never set it,
@@ -78,7 +84,7 @@ export async function ShopListingPage({
 
         <Container className="relative py-12 lg:py-20">
           <RevealOnScroll y={16}>
-            <p className="mb-3 font-display text-xs uppercase tracking-widest2 text-burgundy">The Full Range</p>
+            <p className="mb-3 font-display text-xs uppercase tracking-widest2 text-burgundy">{eyebrow}</p>
             <h1 className="font-display text-5xl uppercase tracking-tight text-ink sm:text-6xl lg:text-7xl">
               {title}
             </h1>
@@ -88,6 +94,7 @@ export async function ShopListingPage({
       </div>
 
       <Container className="py-8 lg:py-12">
+        {subnav}
         <div className="mb-6 flex items-center justify-between gap-4">
           <p className="flex items-center gap-2 text-sm text-ink-600">
             <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />

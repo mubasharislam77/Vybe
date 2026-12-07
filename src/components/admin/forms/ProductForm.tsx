@@ -89,6 +89,7 @@ export function ProductForm({
   const [categoryIds, setCategoryIds] = useState<string[]>(initial?.categoryIds ?? []);
   const [collectionIds, setCollectionIds] = useState<string[]>(initial?.collectionIds ?? []);
   const [tagsText, setTagsText] = useState((initial?.tags ?? []).join(', '));
+  const [styleGroup, setStyleGroup] = useState(initial?.styleGroup ?? '');
   const [images, setImages] = useState<ImageDraft[]>(initial?.images ?? []);
   const [videoUrl, setVideoUrl] = useState(initial?.videoUrl ?? '');
   const [fabric, setFabric] = useState(initial?.fabric ?? '');
@@ -141,6 +142,7 @@ export function ProductForm({
       categoryIds,
       collectionIds,
       tags,
+      styleGroup: blankToUndefined(styleGroup.trim().toLowerCase()),
       images: images.map((img, i) => ({ ...img, order: i })),
       videoUrl: blankToUndefined(videoUrl),
       fabric: blankToUndefined(fabric),
@@ -222,6 +224,13 @@ export function ProductForm({
             />
             <TextAreaField label="Description" value={description} onChange={(e) => setDescription(e.target.value)} required rows={6} />
             <TextField label="Tags" value={tagsText} onChange={(e) => setTagsText(e.target.value)} hint="Comma-separated, e.g. oversized, graphic, drop-01" />
+            <TextField
+              label="Colour group"
+              value={styleGroup}
+              onChange={(e) => setStyleGroup(e.target.value)}
+              maxLength={60}
+              hint="Optional. Products with the same group (e.g. butterfly-socks) are linked as 'More colours' on the product page."
+            />
           </div>
         </section>
 

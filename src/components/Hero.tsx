@@ -24,6 +24,7 @@ const QUICK_CATEGORIES = [
   { label: 'Calligraphy', href: '/category/calligraphy' },
   { label: 'Graphic Art', href: '/category/graphic-art' },
   { label: 'Poetry & Lyrics', href: '/category/poetry-and-lyrics' },
+  { label: 'Socks', href: '/category/socks' },
 ];
 
 const SIDE_TAGS = [

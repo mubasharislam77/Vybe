@@ -8,7 +8,15 @@ export interface GalleryImage {
   alt: string;
 }
 
-export function Gallery({ images, title }: { images: GalleryImage[]; title: string }) {
+export function Gallery({
+  images,
+  title,
+  aspect = 'portrait',
+}: {
+  images: GalleryImage[];
+  title: string;
+  aspect?: 'portrait' | 'square';
+}) {
   const [active, setActive] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const safeImages = images.length > 0 ? images : [{ url: '/products/tee-01.jpg', alt: title }];
@@ -32,7 +40,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
       <button
         type="button"
         onClick={() => setZoomed(true)}
-        className="relative block aspect-[3/4] w-full overflow-hidden bg-ink/5"
+        className={`relative block w-full overflow-hidden bg-ink/5 ${aspect === 'square' ? 'aspect-square' : 'aspect-[3/4]'}`}
         aria-label={`Zoom in on ${current.alt}`}
       >
         <Image

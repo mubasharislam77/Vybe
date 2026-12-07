@@ -266,10 +266,41 @@ export async function getRelatedProducts(product: Product, limit = 8): Promise<P
     .find({
       status: 'published',
       _id: { $ne: product._id },
+      // Sibling colours are already offered as "More colours" on the page.
+      ...(product.styleGroup ? { styleGroup: { $ne: product.styleGroup } } : {}),
       $or: [{ categoryIds: { $in: product.categoryIds } }, { tags: { $in: product.tags } }],
     })
     .limit(limit)
     .toArray();
+}
+
+export interface StyleSibling {
+  slug: string;
+  title: string;
+  colorName: string;
+  colorHex: string;
+  imageUrl: string;
+  inStock: boolean;
+}
+
+/** Every published colour of a design (products sharing a styleGroup), in a stable order. */
+export async function listStyleSiblings(styleGroup: string): Promise<StyleSibling[]> {
+  const col = await products();
+  const docs = await col
+    .find(
+      { status: 'published', styleGroup },
+      { projection: { slug: 1, title: 1, images: 1, variants: 1, fulfillment: 1, createdAt: 1 } },
+    )
+    .sort({ createdAt: -1, _id: 1 })
+    .toArray();
+  return docs.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    colorName: p.variants[0]?.colorName ?? p.title,
+    colorHex: p.variants[0]?.colorSwatchHex ?? '#cccccc',
+    imageUrl: p.images[0]?.url ?? '',
+    inStock: p.fulfillment === 'made_to_order' || p.variants.some((v) => v.stock > 0),
+  }));
 }
 
 export async function listFeatured(limit = 8): Promise<Product[]> {
@@ -417,4 +448,16 @@ export async function getCatalogStats(): Promise<{ total: number; published: num
   const col = await products();
   const [total, published] = await Promise.all([col.countDocuments({}), col.countDocuments({ status: 'published' })]);
   return { total, published, draft: total - published };
+}
+
+/** Published products in a category (by slug), newest first. Empty if the category doesn't exist. */
+export async function listPublishedInCategory(categorySlug: string, limit = 24): Promise<Product[]> {
+  const category = await (await categories()).findOne({ slug: categorySlug }, { projection: { _id: 1 } });
+  if (!category) return [];
+  const col = await products();
+  return col
+    .find({ status: 'published', categoryIds: category._id })
+    .sort({ createdAt: -1, _id: 1 })
+    .limit(limit)
+    .toArray();
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/cart/cart-context';
 import { useWishlist } from '@/lib/wishlist/wishlist-context';
@@ -29,6 +29,7 @@ export function PurchasePanel({
   fabric,
   fit,
   careInstructions,
+  colourSlot,
   onVariantChange,
 }: {
   slug: string;
@@ -39,6 +40,8 @@ export function PurchasePanel({
   fabric?: string;
   fit?: string;
   careInstructions?: string;
+  /** Replaces the colour swatches, e.g. links to sibling-colour products. */
+  colourSlot?: ReactNode;
   onVariantChange?: (variant: PlainVariant | null) => void;
 }) {
   const router = useRouter();
@@ -86,6 +89,15 @@ export function PurchasePanel({
       ? 10
       : Math.min(10, selectedVariant.stock)
     : 1;
+  const lowStock =
+    fulfillment === 'ready_stock' && selectedVariant && selectedVariant.stock > 0 && selectedVariant.stock <= 5
+      ? selectedVariant.stock
+      : null;
+  const oneSize = sizes.length === 1;
+
+  useEffect(() => {
+    setQuantity((q) => Math.min(Math.max(1, maxQty), q));
+  }, [maxQty]);
 
   function handleAddToCart() {
     if (!selectedVariant) {
@@ -122,7 +134,9 @@ export function PurchasePanel({
         )}
       </div>
 
-      {colors.length > 0 && (
+      {colourSlot}
+
+      {!colourSlot && colors.length > 0 && (
         <div>
           <p className="mb-2 text-sm text-ink-600">
             Color{selectedColor ? `: ${selectedColor}` : ''}
@@ -141,7 +155,17 @@ export function PurchasePanel({
         </div>
       )}
 
-      {sizes.length > 0 && (
+      {oneSize && (
+        <div>
+          <p className="mb-2 text-sm text-ink-600">Size</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex min-h-[44px] items-center border border-ink bg-ink px-4 text-sm text-ivory">{sizes[0]}</span>
+            {fit && <span className="text-xs text-ink-400">{fit}</span>}
+          </div>
+        </div>
+      )}
+
+      {!oneSize && sizes.length > 0 && (
         <div>
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm text-ink-600">Size</p>
@@ -197,9 +221,23 @@ export function PurchasePanel({
         </div>
       </div>
 
+      {inStock && (
+        <p className="flex items-center gap-2 text-sm text-ink">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            {lowStock && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-burgundy/60 motion-reduce:animate-none" />}
+            <span className={`relative inline-flex h-2 w-2 rounded-full ${lowStock ? 'bg-burgundy' : 'bg-lime-dark'}`} />
+          </span>
+          {lowStock
+            ? `Only ${lowStock} left`
+            : fulfillment === 'made_to_order'
+              ? `Made for you in ${productionLeadTimeDays ?? 7}–${(productionLeadTimeDays ?? 7) + 3} days`
+              : 'In stock, ready to ship'}
+        </p>
+      )}
+
       {!inStock && selectedVariant && (
         <p className="text-sm text-burgundy" role="alert">
-          This size/color is currently out of stock.
+          {oneSize ? 'Sold out for now.' : 'This size/color is currently out of stock.'}
         </p>
       )}
 
@@ -234,7 +272,7 @@ export function PurchasePanel({
             : 'Ready stock — ships in 1–2 business days.'}
         </p>
         {fabric && <p className="mt-2">Fabric: {fabric}</p>}
-        {fit && <p className="mt-1">Fit: {fit}</p>}
+        {fit && !oneSize && <p className="mt-1">Fit: {fit}</p>}
         {careInstructions && <p className="mt-1">Care: {careInstructions}</p>}
       </div>
     </div>

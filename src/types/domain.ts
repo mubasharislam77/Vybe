@@ -34,6 +34,12 @@ export interface Product {
   categoryIds: ObjectId[];
   collectionIds: ObjectId[];
   tags: string[];
+  /**
+   * Products sharing a styleGroup are the same design in different colours
+   * (e.g. each sock colour is its own product). The product page links them
+   * as "More colours".
+   */
+  styleGroup?: string;
   audience: Audience;
   images: ProductImage[];
   videoUrl?: string;

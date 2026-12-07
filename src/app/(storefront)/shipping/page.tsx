@@ -19,11 +19,11 @@ export default async function ShippingPage() {
       path="/shipping"
       eyebrow="Help"
       title="Shipping"
-      intro="Every hoodie is printed to order, then sent to your door anywhere in Pakistan."
+      intro="Hoodies are printed to order. Socks ship straight from stock. Either way, to your door anywhere in Pakistan."
     >
       <FactGrid
         facts={[
-          { value: '7–10', label: 'Days to make' },
+          { value: '7–10', label: 'Days to make a hoodie' },
           { value: '3–6', label: 'Days to deliver' },
           { value: formatPKR(settings.defaultShippingFeeMinor), label: 'Standard shipping' },
           { value: 'COD', label: 'Pay on delivery' },
@@ -42,6 +42,10 @@ export default async function ShippingPage() {
             <strong>We ship it.</strong> Our courier delivers in 3–6 business days depending on your city.
           </li>
         </ol>
+        <p>
+          <strong>Socks and other in-stock items</strong> skip the making step and leave us within 1–2 business days.
+          If your order mixes both, we&apos;ll confirm with you whether it ships together or in two parts.
+        </p>
         <p>
           Follow every step on the <Link href="/track-order">track order</Link> page, using the order number and code
           from your confirmation.

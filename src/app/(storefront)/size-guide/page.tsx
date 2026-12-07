@@ -25,7 +25,7 @@ export default function SizeGuidePage() {
       path="/size-guide"
       eyebrow="Help"
       title="Size Guide"
-      intro="All VYBE hoodies are oversized and unisex. Take your usual size for a relaxed fit, or size down for a closer one."
+      intro="VYBE hoodies are oversized and unisex. Take your usual size for a relaxed fit, or size down for a closer one."
     >
       <InfoSection title="Measurements (inches)">
         <div className="overflow-x-auto border border-ink/10">
@@ -56,6 +56,13 @@ export default function SizeGuidePage() {
         </div>
         <p className="text-xs text-ink-400">
           Measured flat, armpit to armpit for chest. Allow ±1 inch, as every piece is cut and finished by hand.
+        </p>
+      </InfoSection>
+
+      <InfoSection title="Socks">
+        <p>
+          All VYBE socks are <strong>one size</strong>. The fuzzy knit stretches to fit most adult feet, roughly UK
+          4–9 (EU 37–43).
         </p>
       </InfoSection>
 

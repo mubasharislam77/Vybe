@@ -12,13 +12,14 @@ import { StatsBand } from '@/components/home/StatsBand';
 import { BrandStory } from '@/components/home/BrandStory';
 import { ShoppingInfo } from '@/components/home/ShoppingInfo';
 import { ClosingCTA } from '@/components/home/ClosingCTA';
+import { SockDrawer, type SockTile } from '@/components/home/SockDrawer';
 import {
   listProducts,
-  listNewArrivals,
+  listPublishedInCategory,
   getDistinctTags,
   countPublishedProducts,
 } from '@/lib/repositories/products.repo';
-import { getCategoryNav, toProductCardData, toShowcaseProduct } from '@/lib/services/catalog.service';
+import { getCategoryNav, toProductCardData, toShowcaseProduct, type CategoryNavNode } from '@/lib/services/catalog.service';
 import { getStoreSettings } from '@/lib/repositories/settings.repo';
 import { listingQuerySchema } from '@/lib/validation/product';
 import type { Product } from '@/types/domain';
@@ -33,6 +34,31 @@ export const dynamic = 'force-dynamic';
 
 /** The product the hero model is wearing (the cutout in /public/hero2.png). */
 const HERO_PRODUCT_SLUG = 'chhalray-chhalray-wal-hoodie';
+
+/** Socks for the Sock Drawer, interleaved by design so the "All" view is a mix. */
+function sockTiles(socks: Product[], styles: CategoryNavNode['children']): SockTile[] {
+  const styleOf = (p: Product) => styles.find((s) => p.styleGroup === s.slug)?.slug ?? p.styleGroup ?? 'other';
+  const byStyle = new Map<string, Product[]>();
+  for (const p of socks) byStyle.set(styleOf(p), [...(byStyle.get(styleOf(p)) ?? []), p]);
+  const lists = [...byStyle.values()];
+  const ordered: Product[] = [];
+  for (let i = 0; lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) ordered.push(l[i]);
+  return ordered.map((p) => {
+    const v = p.variants[0];
+    return {
+      slug: p.slug,
+      title: p.title,
+      style: styleOf(p),
+      colorName: v?.colorName ?? '',
+      colorHex: v?.colorSwatchHex ?? '#ccc',
+      imageUrl: p.images[0]?.url ?? '',
+      hoverImageUrl: p.images[1]?.url,
+      priceMinor: Math.min(...p.variants.map((x) => x.priceMinor)),
+      sku: v?.sku ?? '',
+      inStock: p.fulfillment === 'made_to_order' || p.variants.some((x) => x.stock > 0),
+    };
+  });
+}
 
 /** On-model photos from every product, interleaved so neighbouring frames show different designs. */
 function lookbookFrames(products: Product[], limit = 12): LookbookFrame[] {
@@ -52,10 +78,12 @@ export default async function Home() {
     getCategoryNav(),
     getStoreSettings(),
     listProducts(listingQuerySchema.parse({ collection: 'the-first-drop', sort: 'newest' })),
-    listNewArrivals(12),
+    listPublishedInCategory('hoodies', 12),
     getDistinctTags(),
     countPublishedProducts(),
   ]);
+  const socks = await listPublishedInCategory('socks', 30);
+  const sockStyles = categories.find((c) => c.slug === 'socks')?.children ?? [];
 
   const showcase = catalog.map(toShowcaseProduct);
   const heroProduct = catalog.find((p) => p.slug === HERO_PRODUCT_SLUG);
@@ -84,6 +112,7 @@ export default async function Home() {
       />
       <ReadTheBack products={showcase} />
       <CreamOrBlack products={showcase} />
+      <SockDrawer socks={sockTiles(socks, sockStyles)} styles={sockStyles.map((s) => ({ slug: s.slug, name: s.name }))} />
       <FeaturedCategories categories={categories} />
       <Lookbook frames={lookbookFrames(catalog)} />
       <ShopByAudience />

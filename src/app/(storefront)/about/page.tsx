@@ -45,7 +45,8 @@ export default function AboutPage() {
 
       <InfoSection title="The fit">
         <p>
-          Oversized and drop-shoulder. Unisex sizing from S to XXL, in Cream or Black.
+          Hoodies are oversized and drop-shoulder, unisex from S to XXL, in Cream or Black. And for cold floors,
+          fuzzy crew socks in three designs and fourteen colours.
         </p>
       </InfoSection>
 
