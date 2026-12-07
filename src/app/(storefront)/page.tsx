@@ -12,7 +12,7 @@ import { StatsBand } from '@/components/home/StatsBand';
 import { BrandStory } from '@/components/home/BrandStory';
 import { ShoppingInfo } from '@/components/home/ShoppingInfo';
 import { ClosingCTA } from '@/components/home/ClosingCTA';
-import { SockDrawer, type SockTile } from '@/components/home/SockDrawer';
+import { SockDrawer, type SockTile, type SockSpotlight } from '@/components/home/SockDrawer';
 import {
   listProducts,
   listPublishedInCategory,
@@ -41,8 +41,11 @@ function sockTiles(socks: Product[], styles: CategoryNavNode['children']): SockT
   const byStyle = new Map<string, Product[]>();
   for (const p of socks) byStyle.set(styleOf(p), [...(byStyle.get(styleOf(p)) ?? []), p]);
   const lists = [...byStyle.values()];
-  const ordered: Product[] = [];
-  for (let i = 0; lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) ordered.push(l[i]);
+  const mixed: Product[] = [];
+  for (let i = 0; lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) mixed.push(l[i]);
+  // New arrivals lead; the rest stay interleaved by design.
+  const isNew = (p: Product) => p.tags.includes('just-in');
+  const ordered = [...mixed.filter(isNew), ...mixed.filter((p) => !isNew(p))];
   return ordered.map((p) => {
     const v = p.variants[0];
     return {
@@ -56,8 +59,24 @@ function sockTiles(socks: Product[], styles: CategoryNavNode['children']): SockT
       priceMinor: Math.min(...p.variants.map((x) => x.priceMinor)),
       sku: v?.sku ?? '',
       inStock: p.fulfillment === 'made_to_order' || p.variants.some((x) => x.stock > 0),
+      justIn: isNew(p),
     };
   });
+}
+
+/** A design whose every colour is tagged "just-in" gets the spotlight (the newest such design wins). */
+function sockSpotlight(tiles: SockTile[], styles: CategoryNavNode['children']): SockSpotlight | undefined {
+  const fresh = [...styles].reverse().find((s) => {
+    const inStyle = tiles.filter((t) => t.style === s.slug);
+    return inStyle.length > 0 && inStyle.every((t) => t.justIn);
+  });
+  if (!fresh) return undefined;
+  return {
+    slug: fresh.slug,
+    name: `${fresh.name} Socks`,
+    description: fresh.description,
+    socks: tiles.filter((t) => t.style === fresh.slug),
+  };
 }
 
 /** On-model photos from every product, interleaved so neighbouring frames show different designs. */
@@ -84,6 +103,7 @@ export default async function Home() {
   ]);
   const socks = await listPublishedInCategory('socks', 30);
   const sockStyles = categories.find((c) => c.slug === 'socks')?.children ?? [];
+  const sockCards = sockTiles(socks, sockStyles);
 
   const showcase = catalog.map(toShowcaseProduct);
   const heroProduct = catalog.find((p) => p.slug === HERO_PRODUCT_SLUG);
@@ -112,7 +132,11 @@ export default async function Home() {
       />
       <ReadTheBack products={showcase} />
       <CreamOrBlack products={showcase} />
-      <SockDrawer socks={sockTiles(socks, sockStyles)} styles={sockStyles.map((s) => ({ slug: s.slug, name: s.name }))} />
+      <SockDrawer
+        socks={sockCards}
+        styles={sockStyles.map((s) => ({ slug: s.slug, name: s.name }))}
+        spotlight={sockSpotlight(sockCards, sockStyles)}
+      />
       <FeaturedCategories categories={categories} />
       <Lookbook frames={lookbookFrames(catalog)} />
       <ShopByAudience />

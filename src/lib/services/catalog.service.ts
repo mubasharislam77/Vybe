@@ -7,7 +7,7 @@ export interface CategoryNavNode {
   slug: string;
   name: string;
   imageUrl?: string;
-  children: { slug: string; name: string; imageUrl?: string }[];
+  children: { slug: string; name: string; imageUrl?: string; description?: string }[];
 }
 
 export async function getCategoryNav(): Promise<CategoryNavNode[]> {
@@ -22,7 +22,12 @@ export async function getCategoryNav(): Promise<CategoryNavNode[]> {
     slug: root.slug,
     name: root.name,
     imageUrl: root.imageUrl,
-    children: (byParent.get(root._id.toString()) ?? []).map((c) => ({ slug: c.slug, name: c.name, imageUrl: c.imageUrl })),
+    children: (byParent.get(root._id.toString()) ?? []).map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      imageUrl: c.imageUrl,
+      description: c.description,
+    })),
   }));
 }
 
@@ -38,6 +43,7 @@ export function toProductCardData(item: ListingItem): ProductCardData {
     maxPriceMinor: item.matchedMaxPrice,
     compareAtMinor: item.matchedCompareAtMinPrice ?? null,
     featured: item.featured,
+    justIn: item.tags?.includes('just-in') ?? false,
     fulfillment: item.fulfillment,
   };
 }
@@ -56,6 +62,7 @@ export function productToCardData(product: Product): ProductCardData {
     maxPriceMinor: Math.max(...prices),
     compareAtMinor: product.variants.find((v) => v.compareAtPriceMinor)?.compareAtPriceMinor ?? null,
     featured: product.featured,
+    justIn: product.tags.includes('just-in'),
     fulfillment: product.fulfillment,
   };
 }

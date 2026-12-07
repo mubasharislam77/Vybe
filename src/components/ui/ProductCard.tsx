@@ -18,11 +18,14 @@ export interface ProductCardData {
   maxPriceMinor: number;
   compareAtMinor: number | null;
   featured?: boolean;
+  /** Tagged "just-in" in the admin: a new arrival worth flagging. */
+  justIn?: boolean;
   fulfillment: 'ready_stock' | 'made_to_order';
 }
 
 function priorityBadge(product: ProductCardData): { label: string; tone: 'burgundy' | 'lime' | 'outline' } | null {
   if (product.compareAtMinor) return { label: 'Sale', tone: 'burgundy' };
+  if (product.justIn) return { label: 'Just in', tone: 'lime' };
   if (product.featured) return { label: 'Featured', tone: 'lime' };
   if (product.fulfillment === 'made_to_order') return { label: 'Made to order', tone: 'outline' };
   return null;

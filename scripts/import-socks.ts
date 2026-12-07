@@ -70,6 +70,14 @@ const CATEGORIES: CategoryDef[] = [
     order: 2,
     image: '101176008',
   },
+  {
+    slug: 'daisy-socks',
+    name: 'Daisy',
+    parent: 'socks',
+    description: 'Hand-drawn white daisies, each with a fluffy centre, on a cloud-soft knit.',
+    order: 3,
+    image: '1000529561',
+  },
 ];
 
 const COLLECTION = {
@@ -88,7 +96,8 @@ interface DesignDef {
   tags: string[];
   intro: string;
   details: string[];
-  colorways: { color: string; hex: string; code: string; images: string[] }[];
+  /** `justIn` colourways get the "just-in" tag (the homepage badges them). */
+  colorways: { color: string; hex: string; code: string; images: string[]; justIn?: boolean }[];
 }
 
 /**
@@ -125,6 +134,7 @@ const DESIGNS: DesignDef[] = [
       { color: 'Burgundy', hex: '#8E1C2A', code: 'BUR', images: ['110395795', '173919347', '226172106'] },
       { color: 'Pink', hex: '#D98A7E', code: 'PNK', images: ['25796065', '693795543', '668794119'] },
       { color: 'Mustard', hex: '#C08A2E', code: 'MUS', images: ['740264465', '734594023', '802399448'] },
+      { color: 'Lavender', hex: '#A98BD6', code: 'LAV', images: ['1000529222', '1000529224', '1000529223'], justIn: true },
     ],
   },
   {
@@ -143,9 +153,25 @@ const DESIGNS: DesignDef[] = [
       { color: 'Grey', hex: '#8E9AAB', code: 'GRY', images: ['392313828', '865161489', '139044150'] },
     ],
   },
+  {
+    group: 'daisy-socks',
+    code: 'DSY',
+    name: 'Daisy Socks',
+    category: 'daisy-socks',
+    tags: ['socks', 'daisy', 'floral', 'fuzzy', 'winter'],
+    intro: 'Hand-drawn white daisies, each with a fluffy centre, all over a cloud-soft knit.',
+    details: ['Ultra-soft, fluffy knit', 'All-over daisy pattern', 'Crew length', 'One size fits most adult feet'],
+    colorways: [
+      { color: 'Black', hex: '#1C1C1C', code: 'BLK', images: ['1000529561', '1000529560'], justIn: true },
+      { color: 'Caramel', hex: '#B47B2C', code: 'CRL', images: ['1000529563', '1000529564'], justIn: true },
+      { color: 'Denim', hex: '#5B6F94', code: 'DNM', images: ['1000529356', '1000529357'], justIn: true },
+    ],
+  },
 ];
 
 const SHOT = ['on a cream knit blanket with a mug of tea', 'laid flat', 'close-up of the fuzzy knit'];
+/** The later drops were shot worn, with a feature close-up. */
+const SHOT_WORN = ['worn, styled with a mug and plants', 'close-up of the knit and cuff', 'detail of the fluffy knit'];
 
 interface ProductPlan {
   slug: string;
@@ -188,7 +214,8 @@ function parseFlags(argv: string[]) {
 function indexFiles(dir: string): Map<string, string> {
   const byId = new Map<string, string>();
   for (const name of fs.readdirSync(dir)) {
-    const m = /^(\d+)_\d+\.(jpe?g|png|webp)$/i.exec(name);
+    // First shoot: "<id>_<seq>.jpg"; later drops: "<id>.png".
+    const m = /^(\d+)(?:_\d+)?\.(jpe?g|png|webp)$/i.exec(name);
     if (m && !byId.has(m[1])) byId.set(m[1], path.join(dir, name));
   }
   return byId;
@@ -208,7 +235,7 @@ function buildDoc(
   const { design: d, colorway: cw } = plan;
   const images: ProductImage[] = cw.images.map((id, order) => ({
     ...imageFor(id),
-    alt: `${plan.title}, ${SHOT[Math.min(order, SHOT.length - 1)]}`,
+    alt: `${plan.title}, ${(cw.justIn ? SHOT_WORN : SHOT)[Math.min(order, SHOT.length - 1)]}`,
     order,
   }));
   const variant: Variant = {
@@ -236,7 +263,7 @@ function buildDoc(
     status: 'published' as const,
     categoryIds: [categoryIds.get('socks')!, categoryIds.get(d.category)!],
     collectionIds: [collectionId],
-    tags: d.tags,
+    tags: cw.justIn ? [...d.tags, 'just-in'] : d.tags,
     styleGroup: d.group,
     audience: 'unisex' as const,
     images,
